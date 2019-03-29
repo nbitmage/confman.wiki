@@ -29,7 +29,7 @@ $ dirman clean
 $ dirman update
 ----
 
-== Task
+== How it works
 
 * On install
 ** Execute `install()` in `task.sh` in each directory under `${DIRMAN_TARGET_DIR}`.
