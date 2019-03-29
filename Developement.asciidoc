@@ -1,0 +1,27 @@
+= Design
+
+== Example of directory structure
+
+[source]
+----
+.
++-- dirman (managed by git sumodule??)
+|   +-- lib/
+|   +-- Makefile
+|   +-- dirman.sh
++-- our_config_dir
+|   +-- dir0
+|   |   +-- task.sh
+|   +-- dir1/
++-- .dirman
+----
+
+== Usage
+
+[source, bash]
+----
+$ dirman/dirman.sh install
+$ dirman/dirman.sh clean
+$ dirman/dirman.sh update
+----
+
