@@ -5,23 +5,42 @@
 [source]
 ----
 .
-+-- dirman (managed by git sumodule??)
++-- dirman/ (managed by git sumodule??)
 |   +-- lib/
 |   +-- Makefile
 |   +-- dirman.sh
-+-- our_config_dir
-|   +-- dir0
++-- our_config_dir/
+|   +-- dir0/
 |   |   +-- task.sh
 |   +-- dir1/
 +-- .dirman
++-- .dirman_cache/
+    +-- versions/
+        +-- dir0
+        +-- dir1
 ----
 
 == Usage
 
 [source, bash]
 ----
-$ dirman/dirman.sh install
-$ dirman/dirman.sh clean
-$ dirman/dirman.sh update
+$ dirman install
+$ dirman clean
+$ dirman update
 ----
 
+== Task
+
+* On install
+** Execute `install()` in `task.sh` in each directory under `${DIRMAN_TARGET_DIR}`.
+** Then, write last commit hash of the target directory into version file under `${DIRMAN_CACHE_DIR}/versions`.
+
+* On update
+** Do the following to every managed directories.
+*** Compare its latest commit hash and one written version file.
+*** If there is a difference between them, then `update()` in `task.sh` should be executed, and replace contents for latest hash in version file.
+*** If there is no version file for it, do `install()` rather than `update()`.
+
+* On clean
+** Execute `clean()` in `task.sh` in each directory under `${DIRMAN_TARGET_DIR}`.
+** Then, remove all version files.
