@@ -5,7 +5,7 @@
 [source]
 ----
 .
-+-- dirman/ (managed by git sumodule??)
++-- confman/ (managed by git sumodule??)
 |   +-- lib/
 |   +-- Makefile
 |   +-- dirman.sh
@@ -13,8 +13,8 @@
 |   +-- dir0/
 |   |   +-- task.sh
 |   +-- dir1/
-+-- .dirman
-+-- .dirman_cache/
++-- .confman
++-- .confman_cache/
     +-- versions/
         +-- dir0
         +-- dir1
@@ -24,16 +24,16 @@
 
 [source, bash]
 ----
-$ dirman install
-$ dirman clean
-$ dirman update
+$ confman install
+$ confman clean
+$ confman update
 ----
 
 == How it works
 
 * On install
-** Execute `install()` in `task.sh` in each directory under `${DIRMAN_TARGET_DIR}`.
-** Then, write last commit hash of the target directory into version file under `${DIRMAN_CACHE_DIR}/versions`.
+** Execute `install()` in `task.sh` in each directory under `${CONFMAN_TARGET_DIR}`.
+** Then, write last commit hash of the target directory into version file under `${CONFMAN_CACHE_DIR}/versions`.
 
 * On update
 ** Do the following to every managed directories.
@@ -42,5 +42,5 @@ $ dirman update
 *** If there is no version file for it, do `install()` rather than `update()`.
 
 * On clean
-** Execute `clean()` in `task.sh` in each directory under `${DIRMAN_TARGET_DIR}`.
+** Execute `clean()` in `task.sh` in each directory under `${CONFMAN_TARGET_DIR}`.
 ** Then, remove all version files.
